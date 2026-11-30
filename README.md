@@ -55,7 +55,7 @@ tmux kill-server   # restart so the themed status bar renders
 **Manual steps** (if needed):
 ```bash
 brew bundle install                                  # Install packages
-stow --target="$HOME" git zsh tmux herdr aerospace nvim ghostty starship karabiner  # Create symlinks
+stow --target="$HOME" git zsh tmux herdr rex aerospace nvim ghostty starship karabiner  # Create symlinks
 ls -la ~ | grep -E "gitconfig|zshrc"                # Verify (look for 'l' and '->')
 ```
 
