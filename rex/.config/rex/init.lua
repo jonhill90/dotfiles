@@ -1,9 +1,8 @@
--- Rex config migrated from tmux, Herdr, Ghostty and iTerm2.
+-- Rex config migrated from tmux, Ghostty and iTerm2.
 
 -- tmux (~/.tmux.conf), prefix ctrl+b
 rex.bind("ctrl+b>ctrl+a", "pane.send_key", { key = "ctrl+b" })
 rex.bind("ctrl+b>r", "client.config.reload")
-rex.bind("ctrl+b>e", "client.tab.new")
 rex.bind("ctrl+b>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+b>h", "pane.focus", { direction = "left" })
@@ -37,62 +36,6 @@ rex.bind("repeat/shift+l", "pane.resize", { amount = 2, direction = "right" })
 rex.bind("repeat/ctrl+h", "client.tab.previous")
 rex.bind("repeat/ctrl+l", "client.tab.next")
 
--- Herdr (~/.config/herdr/config.toml), prefix ctrl+a
-rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
-rex.bind("ctrl+a>r", "client.config.reload")
-rex.bind("ctrl+a>shift+r", "client.config.reload")
-rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" })
-rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
-rex.bind("ctrl+a>-", "pane.split", { direction = "down" })
-rex.bind("ctrl+a>x", "pane.close")
-rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
-rex.bind("ctrl+a>z", "pane.zoom")
-rex.bind("ctrl+a>shift+=", "pane.zoom")
-rex.bind("ctrl+a>shift+tab", "pane.focus_previous")
-rex.bind("ctrl+a>shift+p", "pane.rename")
-rex.bind("ctrl+a>c", "client.tab.new")
-rex.bind("ctrl+a>p", "client.tab.previous")
-rex.bind("ctrl+a>ctrl+h", "client.tab.previous")
-rex.bind("ctrl+a>n", "client.tab.next")
-rex.bind("ctrl+a>ctrl+l", "client.tab.next")
-rex.bind("ctrl+a>1", "client.tab.goto", { index = 1 })
-rex.bind("ctrl+a>2", "client.tab.goto", { index = 2 })
-rex.bind("ctrl+a>3", "client.tab.goto", { index = 3 })
-rex.bind("ctrl+a>4", "client.tab.goto", { index = 4 })
-rex.bind("ctrl+a>5", "client.tab.goto", { index = 5 })
-rex.bind("ctrl+a>6", "client.tab.goto", { index = 6 })
-rex.bind("ctrl+a>7", "client.tab.goto", { index = 7 })
-rex.bind("ctrl+a>8", "client.tab.goto", { index = 8 })
-rex.bind("ctrl+a>9", "client.tab.goto", { index = 9 })
-rex.bind("ctrl+a>,", "client.tab.rename")
-rex.bind("ctrl+a>shift+t", "client.tab.rename")
-rex.bind("ctrl+a>shift+x", "client.tab.close")
-rex.bind("ctrl+a>o", "session.switch")
-rex.bind("ctrl+a>w", "session.switch")
-rex.bind("ctrl+a>ctrl+c", "session.new")
-rex.bind("ctrl+a>shift+n", "session.new")
-rex.bind("ctrl+a>ctrl+f", "session.switch")
-rex.bind("ctrl+a>g", "session.switch")
-rex.bind("ctrl+a>shift+w", "session.rename")
-rex.bind("ctrl+a>shift+d", "session.close")
-rex.bind("ctrl+a>shift+j", "session.next")
-rex.bind("ctrl+a>shift+k", "session.previous")
-rex.bind("ctrl+a>s", "client.settings")
-rex.bind("ctrl+a>b", "client.sidebar.toggle")
-
--- Herdr resize mode
-rex.mode("resize", { exclusive = true })
-rex.bind("resize/enter", "client.mode.exit")
-rex.bind("resize/escape", "client.mode.exit")
-rex.bind("ctrl+a>ctrl+r", "client.mode.enter", { name = "resize" })
-rex.bind("resize/left", "pane.resize", { direction = "left" })
-rex.bind("resize/down", "pane.resize", { direction = "down" })
-rex.bind("resize/up", "pane.resize", { direction = "up" })
-rex.bind("resize/right", "pane.resize", { direction = "right" })
-
 -- iTerm2 (profile "Default" key map, and GlobalKeyMap)
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
 rex.bind("cmd+left", "pane.send_key", { key = "ctrl+a" })
@@ -100,3 +43,50 @@ rex.bind("cmd+right", "pane.send_key", { key = "ctrl+e" })
 rex.bind("cmd+backspace", "pane.send_key", { key = "ctrl+u" })
 rex.bind("shift+cmd+left", "client.tab.move", { direction = "backward" })
 rex.bind("shift+cmd+right", "client.tab.move", { direction = "forward" })
+
+-- vim-tmux-navigator style: ctrl+h/j/k/l move between panes without the prefix.
+-- When the pane runs vim/nvim/fzf (same match as the tmux plugin), the key goes to that program instead.
+local nav_terminal = "com.superlogical.terminal"
+local function nav_passthrough(block_id)
+  local p = rex.block.call(nav_terminal, "process", { block_id = block_id })
+  local name = p and p.foreground and (p.foreground.argv0 or p.foreground.name) or ""
+  name = name:gsub("^.*/", ""):gsub("^-", "")
+  return name:match("^g?view$") or name:match("^l?n?vim?x?$") or name:match("^fzf$")
+end
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("ctrl+" .. key, function(ctx, ev)
+    if ctx.block_id and nav_passthrough(ctx.block_id) then return false end
+    rex.session.focus_direction{ direction = dir }
+    return true
+  end)
+end
+
+-- tmux prefix keys the migration missed
+rex.bind("ctrl+b>enter", "pane.copy_mode.enter")   -- bind Enter copy-mode
+rex.bind("ctrl+b>ctrl+f", "session.switch")        -- bind C-f find-session
+rex.bind("ctrl+b>o", "session.switch")             -- sessionx on prefix o
+-- bind e: edit the config in nvim in a new tab (tmux opened ~/.tmux.conf)
+rex.bind("ctrl+b>e", function(ctx, ev)
+  rex.session.new_window{
+    window_label = "init.lua",
+    layout = rex.layout.block{
+      flavor = "com.superlogical.terminal.shell",
+      options = { command = { "nvim", os.getenv("HOME") .. "/.config/rex/init.lua" } },
+    },
+  }
+  return true
+end)
+
+-- tmux prefix2: ctrl+a is a second prefix with the same keys as ctrl+b (must stay last)
+for _, b in ipairs(rex.bindings()) do
+  if not b.mode and b.key:find("ctrl+b>", 1, true) == 1 then
+    local key = "ctrl+a>" .. b.key:sub(8)
+    if key == "ctrl+a>ctrl+a" then
+      rex.bind(key, "pane.send_key", { key = "ctrl+a" })  -- bind C-a send-prefix -2
+    elseif b.fn then
+      rex.bind(key, b.fn)
+    else
+      rex.bind(key, b.action, b.args)
+    end
+  end
+end
