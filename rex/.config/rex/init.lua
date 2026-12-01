@@ -77,6 +77,32 @@ rex.bind("ctrl+b>e", function(ctx, ev)
   return true
 end)
 
+-- tmux built-in prefix keys (tmux defaults, so they were never in ~/.tmux.conf)
+rex.bind("ctrl+b>c", "client.tab.new")                       -- new-window
+rex.bind("ctrl+b>,", "client.tab.rename")                    -- rename-window
+for i = 1, 9 do                                              -- select-window (base-index 1)
+  rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i })
+end
+rex.bind("ctrl+b>n", "client.tab.next")                      -- next-window
+rex.bind("ctrl+b>p", "client.tab.previous")                  -- previous-window
+rex.bind("ctrl+b>shift+7", "client.tab.close")               -- & kill-window
+rex.bind("ctrl+b>x", "pane.close")                           -- kill-pane
+rex.bind("ctrl+b>z", "pane.zoom")                            -- zoom
+rex.bind("ctrl+b>shift+5", "pane.split", { direction = "right" })  -- % split
+rex.bind("ctrl+b>shift+'", "pane.split", { direction = "down" })   -- " split
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")                 -- copy-mode
+rex.bind("ctrl+b>]", "pane.paste")                           -- paste-buffer
+rex.bind("ctrl+b>s", "session.switch")                       -- choose session
+rex.bind("ctrl+b>w", "session.switch")                       -- choose-tree
+rex.bind("ctrl+b>shift+4", "session.rename")                 -- $ rename-session
+rex.bind("ctrl+b>shift+1", "pane.move_to_new_tab")           -- ! break-pane
+rex.bind("ctrl+b>;", "pane.focus_previous")                  -- last-pane
+rex.bind("ctrl+b>shift+[", "pane.move", { direction = "up" })    -- { swap-pane -U
+rex.bind("ctrl+b>shift+]", "pane.move", { direction = "down" })  -- } swap-pane -D
+for key, dir in pairs({ left = "left", down = "down", up = "up", right = "right" }) do
+  rex.bind("ctrl+b>" .. key, "pane.focus", { direction = dir })  -- arrow select-pane
+end
+
 -- tmux prefix2: ctrl+a is a second prefix with the same keys as ctrl+b (must stay last)
 for _, b in ipairs(rex.bindings()) do
   if not b.mode and b.key:find("ctrl+b>", 1, true) == 1 then
