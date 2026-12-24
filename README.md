@@ -85,7 +85,8 @@ aerospace/.aerospace.toml   → ~/.aerospace.toml (NOT .config/)
 ├── ghostty/.config/ghostty/config  # Terminal
 ├── karabiner/.config/karabiner/karabiner.json  # Caps lock remap
 ├── Brewfile                # Package manifest
-├── CLAUDE.md               # AI assistant guidance (AGENT.md symlinks here)
+├── AGENTS.md               # AI assistant guidance (CLAUDE.md symlinks here)
+├── docs/reference/         # Keyboard shortcuts and motion guides
 └── install.sh              # Automated setup (includes VSCode symlinks)
 ```
 
@@ -97,12 +98,12 @@ aerospace/.aerospace.toml   → ~/.aerospace.toml (NOT .config/)
 - **Neovim**: Native `HJKL`, `Space` leader (LazyVim)
 - **VSCode**: All vim motions + `Ctrl+HJKL` (navigate editor/explorer/terminal)
 
-**See detailed shortcuts:**
-- [Vim motions guide](docs/vim-motions.md) - Essential vim motions (ciw, ggVG, registers, etc.)
-- [Neovim keybindings](docs/nvim-shortcuts.md) - LazyVim shortcuts (terminal)
-- [VSCode keybindings](docs/vscode-shortcuts.md) - vscode-neovim shortcuts
-- [tmux keybindings](docs/tmux-shortcuts.md) - Essential → Advanced
-- [herdr keybindings](docs/herdr-shortcuts.md) - tmux-style binds + where they differ
+**See detailed shortcuts ([docs/reference/README.md](docs/reference/README.md)):**
+- [Vim motions guide](docs/reference/vim-motions.md) - Essential vim motions (ciw, ggVG, registers, etc.)
+- [Neovim keybindings](docs/reference/nvim-shortcuts.md) - LazyVim shortcuts (terminal)
+- [VSCode keybindings](docs/reference/vscode-shortcuts.md) - vscode-neovim shortcuts
+- [tmux keybindings](docs/reference/tmux-shortcuts.md) - Essential → Advanced
+- [herdr keybindings](docs/reference/herdr-shortcuts.md) - tmux-style binds + where they differ
 
 ## Highlights
 
