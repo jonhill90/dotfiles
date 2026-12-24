@@ -7,7 +7,7 @@
 
 **Seamless navigation**: `Ctrl+h/j/k/l` works across Neovim ↔ tmux panes (vim-tmux-navigator)
 
-**Note**: When running in VSCode via vscode-neovim, a minimal config loads instead. See `docs/vscode-shortcuts.md` for VSCode keybindings.
+**Note**: When running in VSCode via vscode-neovim, a minimal config loads instead. See [vscode-shortcuts.md](vscode-shortcuts.md) for VSCode keybindings.
 
 ---
 
